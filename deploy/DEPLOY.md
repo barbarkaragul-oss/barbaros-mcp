@@ -76,3 +76,23 @@ The user does this step personally (signed into their own Meta work email). Text
 
 Record the confirmation / request id in `SUBMISSION.md` and in memory
 (`muse-connector-privacymatrix-plan-2026-09-21.md`).
+
+## zsherlock connector: the binary
+
+`/zsherlock/mcp` runs the zsherlock binary, which is not in npm. Install the static Linux build from the
+zsherlock release that the code was tested with, and check its digest against the one GitHub shows for the
+asset before using it:
+
+```bash
+# on the VPS
+V=1.0.0
+cd "$(mktemp -d)"
+curl -fsSLo z.tar.xz "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v$V/zsherlock-v$V.linux.x86_64.tar.xz"
+sha256sum z.tar.xz      # v1.0.0: 78cc4f6b2117c9c55b673ef1455d16aa64d84c8ed27d79b196b2d9804d8f158a
+tar -xJf z.tar.xz
+install -m 0755 "zsherlock-v$V/zsherlock" /usr/local/bin/zsherlock
+zsherlock --version     # first line: zsherlock 1.0.0
+```
+
+Then add the `/zsherlock/` location from `mcp.barbaros.dev.conf` to the live nginx file, `nginx -t`, reload,
+and restart the app with pm2. Without the binary the tool answers "could not check this script".
