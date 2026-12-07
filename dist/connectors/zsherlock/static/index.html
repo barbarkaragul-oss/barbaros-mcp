@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zsherlock MCP</title>
+<meta name="description" content="Hosted MCP endpoint for zsherlock: check zsh, bash and sh scripts without running them; nothing stored.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
+  code, pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  pre { background: rgba(127,127,127,0.12); padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+  a { color: #6366f1; }
+</style>
+</head>
+<body>
+  <h1>zsherlock &mdash; hosted MCP endpoint</h1>
+  <p>
+    This is the machine endpoint for <a href="https://github.com/barbarkaragul-oss/zsherlock">zsherlock</a>, an
+    unofficial fork of ShellCheck that also understands zsh. It checks a zsh, bash, sh, dash, ksh or busybox script
+    for bugs and risky code by reading it. It never runs the script, and it does not store or log it.
+  </p>
+  <h2>Endpoint</h2>
+  <pre>POST https://mcp.barbaros.dev/zsherlock/mcp</pre>
+  <p>Streamable HTTP, JSON-RPC 2.0, JSON responses, no authentication. Tool contract: <a href="llms.txt">llms.txt</a>.</p>
+  <h2>Tool</h2>
+  <p>
+    <code>check_script</code> (read-only): the script, and optionally its shell and the lowest level to report.
+    It returns each warning with its line, column, level, code, a link to the page that explains the code, and the
+    line it is on.
+  </p>
+  <h2>Limits</h2>
+  <p>
+    Up to 30,000 characters per script, 10 seconds per check, two checks at a time. An answer lists at most 200
+    warnings, the most severe first; the counts still cover all of them.
+  </p>
+  <p>
+    A static check cannot see what a script does when it runs, so it can miss problems, and some warnings may not
+    apply to a given use. zsherlock's false alarms on zsh code nobody had read before were measured; the method and
+    the numbers are in its README.
+  </p>
+</body>
+</html>

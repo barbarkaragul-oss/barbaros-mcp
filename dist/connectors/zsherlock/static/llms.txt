@@ -1,0 +1,26 @@
+zsherlock MCP - tool contract
+
+Endpoint: POST https://mcp.barbaros.dev/zsherlock/mcp
+Transport: Streamable HTTP, JSON-RPC 2.0, JSON responses (no SSE)
+Auth: none
+Headers required: Content-Type: application/json, Accept: application/json
+
+One read-only tool. It reads a shell script with zsherlock, an unofficial fork of ShellCheck that also
+understands zsh, and never runs it. The script is checked in memory and not stored or logged.
+
+---
+
+check_script(script: string, 1..30000 chars, shell?: zsh|bash|sh|dash|ksh|busybox,
+             severity?: error|warning|info|style)
+  -> shell, shell_source: given | shebang | default (bash)
+     severity, zsherlock_version, counts { error, warning, info, style }, total, shown
+     findings[]: line, column, end_line, end_column, level, code (SCnnnn), message, wiki, source_line
+     (at most 200 findings: past that, the most severe are kept, shown in line order; counts and total
+     still cover all of them)
+     project, note
+
+Errors (isError): busy (two checks already running), timeout (10 s), failed.
+
+---
+
+Project, method and measured false-alarm rate: https://github.com/barbarkaragul-oss/zsherlock

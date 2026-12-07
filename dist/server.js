@@ -8,6 +8,7 @@ import { initData, getData } from './connectors/privacymatrix/data.js';
 import { registerPrivacyMatrixTools } from './connectors/privacymatrix/tools.js';
 import { registerUnpolishedTools } from './connectors/unpolished/tools.js';
 import tells from './connectors/unpolished/vendor/tells.json' with { type: 'json' };
+import { registerZsherlockTools } from './connectors/zsherlock/tools.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 8101);
 const SERVER_VERSION = '0.2.0';
@@ -179,6 +180,13 @@ mountMcp({
         'it. Always pass on its note that a match is not evidence that anyone used AI, and show the rates for people ' +
         'alongside the rates for models. The text is checked in memory and not stored.',
     register: registerUnpolishedTools,
+});
+mountMcp({
+    name: 'zsherlock',
+    instructions: 'zsherlock checks zsh, bash, sh, dash, ksh and busybox scripts for bugs and risky code by reading them, ' +
+        'without running them. Show each warning with its line, its code and the link that explains it, and say that ' +
+        'a static check can miss problems and some warnings may not apply. The script is checked in memory and not stored.',
+    register: registerZsherlockTools,
 });
 app.get('/healthz', (_req, res) => {
     try {
