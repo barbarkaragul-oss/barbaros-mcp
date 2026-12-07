@@ -138,4 +138,5 @@ organisation, licensed actions, other features, sensitive data types: none of th
 Finland, Turkey. Q5 we do not keep Muse user data. Q7 cross-border yes, arrangement: legal exception
 needed to provide the user's service. Q8 provider Hetzner Online GmbH, data centre hosting, Finland.
 Q9 no disclosures. Q10 check lawfulness, share minimum data. Q11: yes to all six, passwords not
-applicable; no SOC 2/ISO upload. Open: business verification (the user's).
+applicable; no SOC 2/ISO upload. Business verification: the user sent their ID to Persona as an
+individual the same day ("Awaiting verification decision"); the submission moved to "In review" on 7 Dec 2026.
